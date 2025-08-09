@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>社区老年健康多模态监测与应急响应系统 - 原型图</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Microsoft YaHei", Arial, sans-serif;
+        background-color: #f5f5f5;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 24px;
+      }
+
+      .wireframe {
+        background: white;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 40px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .wireframe-title {
+        background: #4a90e2;
+        color: white;
+        padding: 10px 15px;
+        margin: -20px -20px 20px -20px;
+        border-radius: 6px 6px 0 0;
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .three-col {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      /* 通用组件样式 */
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 16px;
+        background: #f9f9f9;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background: #4a90e2;
+        color: white;
+      }
+
+      .btn-danger {
+        background: #e74c3c;
+        color: white;
+      }
+
+      .btn-success {
+        background: #27ae60;
+        color: white;
+      }
+
+      .btn-large {
+        font-size: 20px;
+        padding: 20px 40px;
+      }
+
+      /* 老人端专用样式 */
+      .elderly-interface {
+        font-size: 18px;
+      }
+
+      .elderly-interface .form-input {
+        font-size: 20px;
+        padding: 16px;
+      }
+
+      .elderly-interface .btn {
+        font-size: 18px;
+        padding: 16px 32px;
+      }
+
+      .emergency-btn {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: #e74c3c;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        margin: 20px auto;
+        display: block;
+      }
+
+      .emergency-btn:hover {
+        background: #c0392b;
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* 图表样式 */
+      .chart-container {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        padding: 20px;
+        text-align: center;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .chart-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #495057;
+      }
+
+      /* 数据卡片 */
+      .data-card {
+        background: #fff;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .data-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #4a90e2;
+        margin-bottom: 5px;
+      }
+
+      .data-label {
+        color: #666;
+        font-size: 14px;
+      }
+
+      /* 导航栏 */
+      .navbar {
+        background: #2c3e50;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: -20px -20px 20px -20px;
+        border-radius: 6px 6px 0 0;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .navbar-nav {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-link {
+        color: white;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: background 0.3s;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* 表格样式 */
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      .table th,
+      .table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .table th {
+        background: #f8f9fa;
+        font-weight: bold;
+      }
+
+      .table tr:hover {
+        background: #f5f5f5;
+      }
+
+      /* 状态指示器 */
+      .status {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        color: white;
+      }
+
+      .status-normal {
+        background: #27ae60;
+      }
+
+      .status-warning {
+        background: #f39c12;
+      }
+
+      .status-danger {
+        background: #e74c3c;
+      }
+
+      /* 侧边栏 */
+      .sidebar {
+        background: #ecf0f1;
+        padding: 20px;
+        border-radius: 6px;
+        height: fit-content;
+      }
+
+      .sidebar-title {
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #2c3e50;
+      }
+
+      .sidebar-item {
+        padding: 10px;
+        margin-bottom: 8px;
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .sidebar-item:hover {
+        background: #d5dbdb;
+      }
+
+      /* 弹窗样式 */
+      .modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        border: 3px solid #e74c3c;
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+      }
+
+      .modal-title {
+        color: #e74c3c;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .modal-content {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+        .two-col,
+        .three-col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>社区老年健康多模态监测与应急响应系统 - 原型图集合</h1>
+
+      <!-- 1. 登录页面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">1. 系统登录页面</div>
+        <div style="max-width: 400px; margin: 0 auto">
+          <div style="text-align: center; margin-bottom: 30px">
+            <h2 style="color: #2c3e50; margin-bottom: 10px">
+              社区老年健康监测系统
+            </h2>
+            <p style="color: #7f8c8d">请选择您的身份并登录</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">用户类型</label>
+            <select class="form-input">
+              <option>社区独居老人</option>
+              <option>家属</option>
+              <option>社区医护人员</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">用户名/ID</label>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="请输入用户名或用户ID"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <input
+              type="password"
+              class="form-input"
+              placeholder="请输入密码"
+            />
+          </div>
+
+          <button
+            class="btn btn-primary"
+            style="width: 100%; margin-bottom: 15px"
+          >
+            登录
+          </button>
+          <div style="text-align: center">
+            <a href="#" style="color: #4a90e2; text-decoration: none"
+              >忘记密码？</a
+            >
+            <span style="margin: 0 10px">|</span>
+            <a href="#" style="color: #4a90e2; text-decoration: none"
+              >注册新用户</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 用户注册页面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">2. 用户注册页面</div>
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="text-align: center; margin-bottom: 20px">
+            <h3 style="color: #2c3e50">新用户注册</h3>
+          </div>
+
+          <div class="grid two-col">
+            <div>
+              <div class="form-group">
+                <label class="form-label">用户类型</label>
+                <select class="form-input">
+                  <option>社区独居老人</option>
+                  <option>家属</option>
+                  <option>社区医护人员</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">姓名</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  placeholder="请输入真实姓名"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">年龄</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  placeholder="请输入年龄"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">联系电话</label>
+                <input
+                  type="tel"
+                  class="form-input"
+                  placeholder="请输入手机号"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="form-group">
+                <label class="form-label">住址</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  placeholder="详细地址（如：XX社区3号楼201室）"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">紧急联系人</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  placeholder="紧急联系人姓名"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">紧急联系人电话</label>
+                <input
+                  type="tel"
+                  class="form-input"
+                  placeholder="紧急联系人手机号"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">设置密码</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  placeholder="请设置登录密码"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 20px">
+            <button class="btn btn-success" style="margin-right: 10px">
+              提交注册
+            </button>
+            <button class="btn" style="background: #95a5a6; color: white">
+              返回登录
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 老人端首页 -->
+      <div class="wireframe elderly-interface">
+        <div class="wireframe-title">3. 老人端首页 - 适老化设计</div>
+        <div class="navbar">
+          <div class="navbar-brand">健康监测系统 - 张大爷您好</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">首页</a>
+            <a href="#" class="nav-link">我的档案</a>
+            <a href="#" class="nav-link">退出</a>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div>
+            <!-- 健康数据展示 -->
+            <div style="margin-bottom: 30px">
+              <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 22px">
+                今日健康数据
+              </h3>
+              <div class="grid two-col">
+                <div class="data-card">
+                  <div class="data-value">75</div>
+                  <div class="data-label">心率（次/分）</div>
+                  <div class="status status-normal">正常</div>
+                </div>
+                <div class="data-card">
+                  <div class="data-value">3200</div>
+                  <div class="data-label">今日步数</div>
+                  <div class="status status-normal">正常</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 近7天趋势 -->
+            <div>
+              <h3 style="color: #2c3e50; margin-bottom: 15px; font-size: 22px">
+                近7天健康趋势
+              </h3>
+              <div class="chart-container">
+                <div>
+                  <div class="chart-title">心率趋势图</div>
+                  <div style="color: #4a90e2; font-size: 16px">
+                    📈 近7天平均心率：72次/分
+                  </div>
+                  <div style="margin-top: 10px; color: #666">
+                    [模拟折线图：显示心率在70-80之间波动]
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-container" style="margin-top: 15px">
+                <div>
+                  <div class="chart-title">每日活动量</div>
+                  <div style="color: #27ae60; font-size: 16px">
+                    📊 近7天平均步数：2800步
+                  </div>
+                  <div style="margin-top: 10px; color: #666">
+                    [模拟柱状图：显示每日步数变化]
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center">
+            <!-- 紧急呼救按钮 -->
+            <div style="margin-bottom: 30px">
+              <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 22px">
+                紧急呼救
+              </h3>
+              <button class="emergency-btn">
+                🚨<br />
+                紧急呼救<br />
+                点击求助
+              </button>
+              <p style="color: #e74c3c; font-size: 16px; margin-top: 15px">
+                ⚠️ 点击后将立即通知家属和社区医护人员
+              </p>
+            </div>
+
+            <!-- 快捷功能 -->
+            <div>
+              <h3 style="color: #2c3e50; margin-bottom: 15px; font-size: 22px">
+                常用功能
+              </h3>
+              <div style="display: flex; flex-direction: column; gap: 15px">
+                <button class="btn btn-primary btn-large">
+                  📋 查看我的档案
+                </button>
+                <button class="btn btn-primary btn-large">📞 联系家属</button>
+                <button class="btn btn-primary btn-large">
+                  🏥 联系社区医生
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 老人端档案页 -->
+      <div class="wireframe elderly-interface">
+        <div class="wireframe-title">4. 老人端档案页面 - 适老化设计</div>
+        <div class="navbar">
+          <div class="navbar-brand">我的健康档案 - 张大爷</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">返回首页</a>
+            <a href="#" class="nav-link">退出</a>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div>
+            <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 22px">
+              基本信息
+            </h3>
+            <div
+              style="
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 8px;
+                font-size: 18px;
+              "
+            >
+              <div style="margin-bottom: 15px">
+                <strong>姓名：</strong> 张建国
+              </div>
+              <div style="margin-bottom: 15px">
+                <strong>年龄：</strong> 72岁
+              </div>
+              <div style="margin-bottom: 15px">
+                <strong>住址：</strong> 阳光社区3号楼201室
+              </div>
+              <div style="margin-bottom: 15px">
+                <strong>联系电话：</strong> 138****5678
+              </div>
+              <div style="margin-bottom: 15px">
+                <strong>紧急联系人：</strong> 张小明（儿子）
+              </div>
+              <div><strong>紧急联系电话：</strong> 139****9876</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="color: #2c3e50; margin-bottom: 20px; font-size: 22px">
+              健康状况
+            </h3>
+            <div
+              style="
+                background: #f8f9fa;
+                padding: 20px;
+                border-radius: 8px;
+                font-size: 18px;
+              "
+            >
+              <div style="margin-bottom: 15px">
+                <strong>既往病史：</strong>
+                <ul style="margin-top: 8px; padding-left: 20px">
+                  <li>高血压（轻度）</li>
+                  <li>糖尿病（II型）</li>
+                </ul>
+              </div>
+              <div style="margin-bottom: 15px">
+                <strong>当前用药：</strong>
+                <ul style="margin-top: 8px; padding-left: 20px">
+                  <li>降压药：每日早晚各1片</li>
+                  <li>降糖药：每日三餐前各1片</li>
+                </ul>
+              </div>
+              <div><strong>过敏史：</strong> 青霉素过敏</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px">
+              <button class="btn btn-primary btn-large">📝 申请修改信息</button>
+              <p style="color: #666; margin-top: 10px; font-size: 16px">
+                修改申请将发送给家属确认
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 家属端监护界面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">5. 家属端远程监护界面</div>
+        <div class="navbar">
+          <div class="navbar-brand">远程监护系统 - 张小明</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">实时监控</a>
+            <a href="#" class="nav-link">历史数据</a>
+            <a href="#" class="nav-link">预警记录</a>
+            <a href="#" class="nav-link">档案管理</a>
+            <a href="#" class="nav-link">退出</a>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 250px 1fr">
+          <div class="sidebar">
+            <div class="sidebar-title">监护对象</div>
+            <div class="sidebar-item" style="background: #4a90e2; color: white">
+              📱 张建国（父亲）
+              <div style="font-size: 12px; margin-top: 5px">
+                在线 | 最后活动：5分钟前
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+              "
+            >
+              <h3 style="color: #2c3e50">张建国实时健康状态</h3>
+              <div>
+                <span class="status status-normal">状态正常</span>
+                <span style="margin-left: 10px; color: #666"
+                  >最后更新：2025-01-27 14:30</span
+                >
+              </div>
+            </div>
+
+            <!-- 实时数据卡片 -->
+            <div class="grid three-col" style="margin-bottom: 30px">
+              <div class="data-card">
+                <div class="data-value" style="color: #27ae60">75</div>
+                <div class="data-label">当前心率（次/分）</div>
+                <div class="status status-normal">正常范围</div>
+              </div>
+              <div class="data-card">
+                <div class="data-value" style="color: #4a90e2">3200</div>
+                <div class="data-label">今日步数</div>
+                <div class="status status-normal">活动良好</div>
+              </div>
+              <div class="data-card">
+                <div class="data-value" style="color: #9b59b6">7.5小时</div>
+                <div class="data-label">昨夜睡眠</div>
+                <div class="status status-normal">充足睡眠</div>
+              </div>
+            </div>
+
+            <!-- 详细趋势图表 -->
+            <div class="grid two-col">
+              <div class="chart-container">
+                <div>
+                  <div class="chart-title">近24小时心率变化</div>
+                  <div style="color: #4a90e2; margin-top: 10px">
+                    📈 [详细心率曲线图]<br />
+                    显示每小时心率数据点<br />
+                    最高：82次/分 (上午10:00)<br />
+                    最低：65次/分 (凌晨3:00)
+                  </div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <div>
+                  <div class="chart-title">近7天活动量统计</div>
+                  <div style="color: #27ae60; margin-top: 10px">
+                    📊 [每日步数柱状图]<br />
+                    平均步数：2850步/天<br />
+                    最高：4200步 (周六)<br />
+                    最低：1800步 (周三)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 历史数据明细 -->
+            <div style="margin-top: 30px">
+              <h4 style="color: #2c3e50; margin-bottom: 15px">今日数据明细</h4>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>心率（次/分）</th>
+                    <th>步数</th>
+                    <th>状态</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>14:30</td>
+                    <td>75</td>
+                    <td>3200</td>
+                    <td><span class="status status-normal">正常</span></td>
+                    <td>午休后活动</td>
+                  </tr>
+                  <tr>
+                    <td>12:00</td>
+                    <td>78</td>
+                    <td>2800</td>
+                    <td><span class="status status-normal">正常</span></td>
+                    <td>饭后散步</td>
+                  </tr>
+                  <tr>
+                    <td>08:00</td>
+                    <td>72</td>
+                    <td>800</td>
+                    <td><span class="status status-normal">正常</span></td>
+                    <td>晨起活动</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 家属端预警通知页 -->
+      <div class="wireframe">
+        <div class="wireframe-title">6. 家属端预警通知界面</div>
+        <div class="navbar">
+          <div class="navbar-brand">预警管理 - 张小明</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">返回监控</a>
+            <a href="#" class="nav-link">历史预警</a>
+            <a href="#" class="nav-link">设置阈值</a>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px">
+          <h3 style="color: #2c3e50; margin-bottom: 20px">预警记录</h3>
+
+          <div
+            style="
+              background: #fff3cd;
+              border: 1px solid #ffeaa7;
+              border-radius: 6px;
+              padding: 15px;
+              margin-bottom: 20px;
+            "
+          >
+            <div style="color: #856404; font-weight: bold; margin-bottom: 10px">
+              ⚠️ 今日异常提醒
+            </div>
+            <div style="color: #856404">
+              12:30 检测到心率偏高（105次/分），已自动通知社区医护人员
+            </div>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>预警类型</th>
+                <th>详细信息</th>
+                <th>处理状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #ffebee">
+                <td>2025-01-27 14:35</td>
+                <td><span class="status status-danger">紧急呼救</span></td>
+                <td>老人主动触发呼救按钮</td>
+                <td><span class="status status-warning">处理中</span></td>
+                <td>
+                  <button
+                    class="btn btn-danger"
+                    style="font-size: 12px; padding: 4px 8px"
+                  >
+                    处理
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>2025-01-27 12:30</td>
+                <td><span class="status status-warning">心率异常</span></td>
+                <td>心率105次/分，超出正常范围</td>
+                <td><span class="status status-success">已处理</span></td>
+                <td>
+                  <button
+                    class="btn"
+                    style="
+                      font-size: 12px;
+                      padding: 4px 8px;
+                      background: #95a5a6;
+                      color: white;
+                    "
+                  >
+                    查看
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>2025-01-26 09:15</td>
+                <td><span class="status status-warning">活动异常</span></td>
+                <td>步数不足300步，活动量过低</td>
+                <td><span class="status status-success">已处理</span></td>
+                <td>
+                  <button
+                    class="btn"
+                    style="
+                      font-size: 12px;
+                      padding: 4px 8px;
+                      background: #95a5a6;
+                      color: white;
+                    "
+                  >
+                    查看
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- 阈值设置 -->
+          <div style="margin-top: 40px">
+            <h4 style="color: #2c3e50; margin-bottom: 15px">预警阈值设置</h4>
+            <div class="grid three-col">
+              <div
+                style="background: #f8f9fa; padding: 15px; border-radius: 6px"
+              >
+                <div style="font-weight: bold; margin-bottom: 10px">
+                  心率范围
+                </div>
+                <div>
+                  最低：<input
+                    type="number"
+                    value="60"
+                    style="width: 60px; padding: 4px"
+                  />
+                  次/分
+                </div>
+                <div>
+                  最高：<input
+                    type="number"
+                    value="100"
+                    style="width: 60px; padding: 4px"
+                  />
+                  次/分
+                </div>
+              </div>
+              <div
+                style="background: #f8f9fa; padding: 15px; border-radius: 6px"
+              >
+                <div style="font-weight: bold; margin-bottom: 10px">
+                  每日步数
+                </div>
+                <div>
+                  最低：<input
+                    type="number"
+                    value="300"
+                    style="width: 80px; padding: 4px"
+                  />
+                  步
+                </div>
+              </div>
+              <div
+                style="background: #f8f9fa; padding: 15px; border-radius: 6px"
+              >
+                <div style="font-weight: bold; margin-bottom: 10px">
+                  睡眠时长
+                </div>
+                <div>
+                  最低：<input
+                    type="number"
+                    value="5"
+                    style="width: 50px; padding: 4px"
+                  />
+                  小时
+                </div>
+                <div>
+                  最高：<input
+                    type="number"
+                    value="10"
+                    style="width: 50px; padding: 4px"
+                  />
+                  小时
+                </div>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 15px">
+              <button class="btn btn-success">保存设置</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. 医护端应急响应界面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">7. 社区医护端应急响应界面</div>
+        <div class="navbar">
+          <div class="navbar-brand">社区医护工作台 - 李医生</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">应急响应</a>
+            <a href="#" class="nav-link">健康监控</a>
+            <a href="#" class="nav-link">档案管理</a>
+            <a href="#" class="nav-link">数据统计</a>
+            <a href="#" class="nav-link">退出</a>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 300px 1fr">
+          <div class="sidebar">
+            <div class="sidebar-title">待处理预警 (3)</div>
+            <div class="sidebar-item" style="border-left: 4px solid #e74c3c">
+              <strong style="color: #e74c3c">🚨 紧急呼救</strong>
+              <div style="font-size: 12px; margin-top: 5px">
+                张建国 | 14:35 | 3号楼201室
+              </div>
+            </div>
+            <div class="sidebar-item" style="border-left: 4px solid #f39c12">
+              <strong style="color: #f39c12">⚠️ 心率异常</strong>
+              <div style="font-size: 12px; margin-top: 5px">
+                王大妈 | 13:20 | 5号楼102室
+              </div>
+            </div>
+            <div class="sidebar-item" style="border-left: 4px solid #f39c12">
+              <strong style="color: #f39c12">⚠️ 活动异常</strong>
+              <div style="font-size: 12px; margin-top: 5px">
+                李大爷 | 09:15 | 2号楼305室
+              </div>
+            </div>
+
+            <div class="sidebar-title" style="margin-top: 30px">
+              辖区老人 (12)
+            </div>
+            <div class="sidebar-item">
+              <div style="display: flex; justify-content: space-between">
+                <span>张建国</span>
+                <span class="status status-danger">异常</span>
+              </div>
+            </div>
+            <div class="sidebar-item">
+              <div style="display: flex; justify-content: space-between">
+                <span>王翠花</span>
+                <span class="status status-warning">注意</span>
+              </div>
+            </div>
+            <div class="sidebar-item">
+              <div style="display: flex; justify-content: space-between">
+                <span>李建华</span>
+                <span class="status status-normal">正常</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- 紧急处理界面 -->
+            <div
+              style="
+                background: #ffebee;
+                border: 2px solid #e74c3c;
+                border-radius: 8px;
+                padding: 20px;
+                margin-bottom: 30px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 15px;
+                "
+              >
+                <h3 style="color: #c62828; margin: 0">🚨 紧急呼救处理</h3>
+                <div style="color: #c62828; font-weight: bold">
+                  呼救时间：2025-01-27 14:35:22
+                </div>
+              </div>
+
+              <div class="grid two-col">
+                <div>
+                  <h4 style="margin-bottom: 10px">老人信息</h4>
+                  <div
+                    style="background: white; padding: 15px; border-radius: 6px"
+                  >
+                    <div><strong>姓名：</strong>张建国</div>
+                    <div><strong>年龄：</strong>72岁</div>
+                    <div><strong>地址：</strong>阳光社区3号楼201室</div>
+                    <div><strong>联系电话：</strong>138****5678</div>
+                    <div><strong>紧急联系人：</strong>张小明 139****9876</div>
+                    <div><strong>既往病史：</strong>高血压、糖尿病</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 style="margin-bottom: 10px">当前状态</h4>
+                  <div
+                    style="background: white; padding: 15px; border-radius: 6px"
+                  >
+                    <div style="margin-bottom: 8px">
+                      <strong>心率：</strong
+                      ><span style="color: #f39c12">105次/分 ⚠️</span>
+                    </div>
+                    <div style="margin-bottom: 8px">
+                      <strong>今日步数：</strong>3200步
+                    </div>
+                    <div style="margin-bottom: 8px">
+                      <strong>最后活动：</strong>3分钟前
+                    </div>
+                    <div style="margin-bottom: 8px">
+                      <strong>设备状态：</strong
+                      ><span style="color: #27ae60">在线</span>
+                    </div>
+                    <div><strong>位置：</strong>家中（GPS定位）</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="text-align: center; margin-top: 20px">
+                <button class="btn btn-danger" style="margin-right: 10px">
+                  📞 立即致电老人
+                </button>
+                <button class="btn btn-primary" style="margin-right: 10px">
+                  📞 联系家属
+                </button>
+                <button class="btn btn-success" style="margin-right: 10px">
+                  🚑 派遣救护
+                </button>
+                <button class="btn" style="background: #34495e; color: white">
+                  📝 记录处理
+                </button>
+              </div>
+            </div>
+
+            <!-- 处理记录 -->
+            <div>
+              <h3 style="color: #2c3e50; margin-bottom: 15px">今日处理记录</h3>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>老人姓名</th>
+                    <th>预警类型</th>
+                    <th>处理方式</th>
+                    <th>处理结果</th>
+                    <th>状态</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="background: #ffebee">
+                    <td>14:35</td>
+                    <td>张建国</td>
+                    <td><span class="status status-danger">紧急呼救</span></td>
+                    <td>正在处理</td>
+                    <td>-</td>
+                    <td><span class="status status-warning">处理中</span></td>
+                  </tr>
+                  <tr>
+                    <td>12:30</td>
+                    <td>张建国</td>
+                    <td><span class="status status-warning">心率异常</span></td>
+                    <td>电话询问</td>
+                    <td>情绪激动导致，已缓解</td>
+                    <td><span class="status status-success">已处理</span></td>
+                  </tr>
+                  <tr>
+                    <td>09:15</td>
+                    <td>李建华</td>
+                    <td><span class="status status-warning">活动异常</span></td>
+                    <td>上门访问</td>
+                    <td>轻微感冒，在家休息</td>
+                    <td><span class="status status-success">已处理</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 统计概览 -->
+            <div style="margin-top: 30px">
+              <h4 style="color: #2c3e50; margin-bottom: 15px">本月统计概览</h4>
+              <div class="grid three-col">
+                <div class="data-card">
+                  <div class="data-value" style="color: #e74c3c">5</div>
+                  <div class="data-label">紧急呼救次数</div>
+                </div>
+                <div class="data-card">
+                  <div class="data-value" style="color: #f39c12">23</div>
+                  <div class="data-label">异常预警次数</div>
+                </div>
+                <div class="data-card">
+                  <div class="data-value" style="color: #27ae60">96%</div>
+                  <div class="data-label">响应及时率</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. 档案管理界面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">8. 医护端档案管理界面</div>
+        <div class="navbar">
+          <div class="navbar-brand">档案管理系统 - 李医生</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">档案列表</a>
+            <a href="#" class="nav-link">新增档案</a>
+            <a href="#" class="nav-link">导出数据</a>
+            <a href="#" class="nav-link">返回主页</a>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <h3 style="color: #2c3e50">辖区老人档案管理</h3>
+            <div>
+              <input
+                type="text"
+                placeholder="搜索姓名、地址..."
+                style="
+                  padding: 8px;
+                  margin-right: 10px;
+                  border: 1px solid #ddd;
+                  border-radius: 4px;
+                "
+              />
+              <button class="btn btn-primary">搜索</button>
+              <button class="btn btn-success" style="margin-left: 10px">
+                + 新增档案
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>姓名</th>
+              <th>年龄</th>
+              <th>住址</th>
+              <th>联系电话</th>
+              <th>健康状态</th>
+              <th>紧急联系人</th>
+              <th>最后更新</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>张建国</strong></td>
+              <td>72岁</td>
+              <td>阳光社区3号楼201室</td>
+              <td>138****5678</td>
+              <td><span class="status status-warning">需关注</span></td>
+              <td>张小明<br />139****9876</td>
+              <td>2025-01-27</td>
+              <td>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #3498db;
+                    color: white;
+                    margin-right: 5px;
+                  "
+                >
+                  查看
+                </button>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #f39c12;
+                    color: white;
+                  "
+                >
+                  编辑
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>王翠花</strong></td>
+              <td>68岁</td>
+              <td>阳光社区5号楼102室</td>
+              <td>136****1234</td>
+              <td><span class="status status-normal">正常</span></td>
+              <td>王明<br />137****5678</td>
+              <td>2025-01-25</td>
+              <td>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #3498db;
+                    color: white;
+                    margin-right: 5px;
+                  "
+                >
+                  查看
+                </button>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #f39c12;
+                    color: white;
+                  "
+                >
+                  编辑
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>李建华</strong></td>
+              <td>75岁</td>
+              <td>阳光社区2号楼305室</td>
+              <td>135****9876</td>
+              <td><span class="status status-normal">正常</span></td>
+              <td>李小红<br />138****2468</td>
+              <td>2025-01-26</td>
+              <td>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #3498db;
+                    color: white;
+                    margin-right: 5px;
+                  "
+                >
+                  查看
+                </button>
+                <button
+                  class="btn"
+                  style="
+                    font-size: 12px;
+                    padding: 4px 8px;
+                    background: #f39c12;
+                    color: white;
+                  "
+                >
+                  编辑
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 详细档案编辑表单 -->
+        <div
+          style="
+            margin-top: 40px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+          "
+        >
+          <h4 style="color: #2c3e50; margin-bottom: 20px">
+            档案详细编辑 - 张建国
+          </h4>
+          <div class="grid two-col">
+            <div>
+              <h5 style="margin-bottom: 15px">基本信息</h5>
+              <div class="form-group">
+                <label class="form-label">姓名</label>
+                <input type="text" class="form-input" value="张建国" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">年龄</label>
+                <input type="number" class="form-input" value="72" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">住址</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  value="阳光社区3号楼201室"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">联系电话</label>
+                <input type="tel" class="form-input" value="13812345678" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">紧急联系人</label>
+                <input type="text" class="form-input" value="张小明（儿子）" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">紧急联系电话</label>
+                <input type="tel" class="form-input" value="13987654321" />
+              </div>
+            </div>
+
+            <div>
+              <h5 style="margin-bottom: 15px">健康信息</h5>
+              <div class="form-group">
+                <label class="form-label">既往病史</label>
+                <textarea class="form-input" rows="3">
+高血压（轻度）
+糖尿病（II型）</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">当前用药</label>
+                <textarea class="form-input" rows="3">
+降压药：每日早晚各1片
+降糖药：每日三餐前各1片</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">过敏史</label>
+                <input type="text" class="form-input" value="青霉素过敏" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">特殊备注</label>
+                <textarea class="form-input" rows="2">
+独居，需重点关注心率变化</textarea
+                >
+              </div>
+
+              <div style="text-align: center; margin-top: 20px">
+                <button class="btn btn-success" style="margin-right: 10px">
+                  保存修改
+                </button>
+                <button class="btn" style="background: #95a5a6; color: white">
+                  取消
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. 数据监控总览界面 -->
+      <div class="wireframe">
+        <div class="wireframe-title">9. 系统数据监控总览界面</div>
+        <div class="navbar">
+          <div class="navbar-brand">系统监控总览 - 管理员</div>
+          <div class="navbar-nav">
+            <a href="#" class="nav-link">实时监控</a>
+            <a href="#" class="nav-link">数据统计</a>
+            <a href="#" class="nav-link">系统设置</a>
+            <a href="#" class="nav-link">用户管理</a>
+          </div>
+        </div>
+
+        <!-- 系统状态总览 -->
+        <div style="margin-bottom: 30px">
+          <h3 style="color: #2c3e50; margin-bottom: 20px">系统运行状态</h3>
+          <div class="grid" style="grid-template-columns: repeat(4, 1fr)">
+            <div class="data-card">
+              <div class="data-value" style="color: #27ae60">12</div>
+              <div class="data-label">在线老人数</div>
+              <div class="status status-normal">系统正常</div>
+            </div>
+            <div class="data-card">
+              <div class="data-value" style="color: #3498db">8</div>
+              <div class="data-label">活跃家属数</div>
+              <div class="status status-normal">连接正常</div>
+            </div>
+            <div class="data-card">
+              <div class="data-value" style="color: #9b59b6">3</div>
+              <div class="data-label">在岗医护人员</div>
+              <div class="status status-normal">值班正常</div>
+            </div>
+            <div class="data-card">
+              <div class="data-value" style="color: #f39c12">2</div>
+              <div class="data-label">待处理预警</div>
+              <div class="status status-warning">需关注</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 数据统计图表 -->
+        <div class="grid two-col" style="margin-bottom: 30px">
+          <div class="chart-container">
+            <div class="chart-title">今日数据收集统计</div>
+            <div style="margin-top: 15px">
+              <div style="margin-bottom: 10px">
+                📊 心率数据：144次 (12人×12次/天)
+              </div>
+              <div style="margin-bottom: 10px">
+                👣 步数数据：72次 (12人×6次/天)
+              </div>
+              <div style="margin-bottom: 10px">
+                😴 睡眠数据：12次 (12人×1次/天)
+              </div>
+              <div style="color: #27ae60">✅ 数据完整率：98.6%</div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-title">近7天预警趋势</div>
+            <div style="margin-top: 15px">
+              <div style="color: #e74c3c; margin-bottom: 8px">
+                🚨 紧急呼救：本周5次，上周3次 ↑
+              </div>
+              <div style="color: #f39c12; margin-bottom: 8px">
+                ⚠️ 异常预警：本周18次，上周22次 ↓
+              </div>
+              <div style="color: #27ae60">✅ 响应及时率：96%（目标：≥95%）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实时活动日志 -->
+        <div>
+          <h3 style="color: #2c3e50; margin-bottom: 15px">实时系统日志</h3>
+          <div
+            style="
+              background: #2c3e50;
+              color: #ecf0f1;
+              padding: 15px;
+              border-radius: 6px;
+              font-family: 'Courier New', monospace;
+              height: 200px;
+              overflow-y: auto;
+            "
+          >
+            <div>[2025-01-27 14:36:12] INFO - 张建国心率数据更新：75次/分</div>
+            <div>[2025-01-27 14:35:22] ALERT - 张建国触发紧急呼救</div>
+            <div>[2025-01-27 14:34:45] INFO - 王翠花步数数据更新：3500步</div>
+            <div>[2025-01-27 14:33:30] INFO - 李建华睡眠数据同步：7.5小时</div>
+            <div>[2025-01-27 14:32:15] WARN - 数据传输延迟，正在重试...</div>
+            <div>[2025-01-27 14:31:08] INFO - 系统定时备份完成</div>
+            <div>[2025-01-27 14:30:00] INFO - 定时健康检查开始</div>
+          </div>
+        </div>
+
+        <!-- 系统设置快捷面板 -->
+        <div style="margin-top: 30px">
+          <h4 style="color: #2c3e50; margin-bottom: 15px">系统管理</h4>
+          <div class="grid" style="grid-template-columns: repeat(5, 1fr)">
+            <button class="btn btn-primary">📊 导出报表</button>
+            <button class="btn btn-primary">⚙️ 系统设置</button>
+            <button class="btn btn-primary">👥 用户管理</button>
+            <button class="btn btn-primary">🔔 通知设置</button>
+            <button class="btn btn-primary">💾 数据备份</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
